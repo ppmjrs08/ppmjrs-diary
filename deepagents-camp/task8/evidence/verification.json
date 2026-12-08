@@ -1,0 +1,26 @@
+{
+  "mode": "offline",
+  "deepagents": "0.7.8",
+  "checks": [
+    "两次有序 task 回执",
+    "主 Agent Todo 已完成",
+    "中间工具标识只出现于研究子图",
+    "写作者通过共享文件取得材料",
+    "主 Agent 回读报告并核对来源后关闭清单",
+    "模型输入已核对父历史、角色提示词、工具清单和写作者的文件读取结果"
+  ],
+  "todos": [
+    {
+      "content": "收集并分析材料",
+      "status": "completed"
+    },
+    {
+      "content": "撰写报告",
+      "status": "completed"
+    },
+    {
+      "content": "回读验收",
+      "status": "completed"
+    }
+  ]
+}

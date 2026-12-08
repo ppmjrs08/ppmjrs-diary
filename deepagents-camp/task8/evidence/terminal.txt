@@ -1,0 +1,28 @@
+[main] call write_todos
+[main] result write_todos returned
+[main] call task researcher
+[child] call collect_course_sources
+[child] result collect_course_sources returned
+[child] call write_file /notes.md
+[child] result write_file returned
+[main] result task 调研笔记已写入 /notes.md。
+[main] call write_todos
+[main] result write_todos returned
+[main] call task writer
+[child] call read_file /notes.md
+[child] result read_file returned
+[child] call write_file /report.md
+[child] result write_file returned
+[main] result task 报告已写入 /report.md。
+[main] call write_todos
+[main] result write_todos returned
+[main] call read_file /report.md
+[main] result read_file returned
+[main] call write_todos
+[main] result write_todos returned
+PASS 两次有序 task 回执
+PASS 主 Agent Todo 已完成
+PASS 中间工具标识只出现于研究子图
+PASS 写作者通过共享文件取得材料
+PASS 主 Agent 回读报告并核对来源后关闭清单
+PASS 模型输入已核对父历史、角色提示词、工具清单和写作者的文件读取结果
