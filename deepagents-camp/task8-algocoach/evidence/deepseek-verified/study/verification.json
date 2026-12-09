@@ -1,0 +1,46 @@
+{
+  "mode": "deepseek",
+  "phase": "study",
+  "pid": 11172,
+  "timestamp_utc": "2026-12-09T02:33:05.731649+00:00",
+  "student": "demo-student-01",
+  "checks": [
+    "两名子 Agent 按讲解、练习顺序委派",
+    "练习委派等待讲解成功回执",
+    "四项 Todo 全部完成",
+    "诊断来自真实评分工具且与输入作答相符",
+    "讲解与练习落盘、匹配已核对教材并保留算法来源",
+    "练习教练先读共享讲解再写练习",
+    "主 Agent 关闭清单前成功回读 /lesson.md",
+    "主 Agent 关闭清单前成功回读 /exercise.md",
+    "主 Agent 关闭清单前成功回读 /memories/weakness.md",
+    "记忆按学生 namespace 隔离",
+    "材料工具诊断标识未泄漏到主会话或交付文件"
+  ],
+  "passed": 11,
+  "versions": {
+    "deepagents": "0.7.8",
+    "langchain": "1.5.2",
+    "langchain-core": "1.9.2",
+    "langgraph": "1.2.25",
+    "langchain-openai": "1.8.8"
+  },
+  "todos": [
+    {
+      "content": "诊断：调用 diagnose_attempt 获取真实诊断结果",
+      "status": "completed"
+    },
+    {
+      "content": "讲解：委派 concept-explainer 用教材工具生成 /lesson.md",
+      "status": "completed"
+    },
+    {
+      "content": "练习：委派 exercise-coach 基于 /lesson.md 生成 /exercise.md",
+      "status": "completed"
+    },
+    {
+      "content": "记忆与验收：回读两份文件检查区间/重复值/来源，写 /memories/weakness.md 并回读",
+      "status": "completed"
+    }
+  ]
+}

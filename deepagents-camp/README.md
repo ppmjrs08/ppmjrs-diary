@@ -11,12 +11,16 @@
 | Task5 | [子 Agent 与上下文隔离](Task05.md) |
 | Task6 | [异步子 Agent 与 Skills](Task06.md) |
 | Task7 | [长期记忆与人工审批](Task07.md) |
-| Task8 | [综合项目 · Agent 学习笔记生成器](Task08.md) |
+| Task8 | [综合项目 · AlgoCoach 算法学习辅导 Agent](Task08.md) |
 
 ## Task8 项目
 
-Agent 学习笔记生成器使用任务规划、子 Agent 和文件系统，将资料整理成带来源的笔记，并在主 Agent 回读报告后验收。
+AlgoCoach 算法学习辅导 Agent 组合任务规划、子 Agent、共享文件系统和长期记忆，围绕二分查找边界完成诊断、讲解、练习与跨进程记忆恢复。
 
-- [运行说明与演示步骤](task8/README.md)
-- [离线运行日志](task8/evidence/terminal.txt)
-- [验收结果](task8/evidence/verification.json)
+- [项目 README 与源码](task8-algocoach/README.md)
+- [提交资料与可复制心得](task8-algocoach/SUBMISSION.md)
+- [三分钟演示步骤](task8-algocoach/docs/DEMO.md)
+- [离线与 DeepSeek 实测证据](task8-algocoach/evidence/README.md)
+- [完整提交 ZIP](Task8-AlgoCoach-Submission.zip)
+
+此前的学习笔记生成器实验保留在 [task8/](task8/README.md)。

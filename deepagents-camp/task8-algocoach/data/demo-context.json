@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "question": {
+    "id": "synthetic-lower-bound",
+    "title": "有序数组中第一个大于等于目标值的位置",
+    "prompt_html": "<p>给定非递减数组 a 和目标值 x，返回第一个 a[i] >= x 的下标；不存在则返回 len(a)。请解释半开区间的循环不变式。</p>",
+    "content_version": 1
+  },
+  "help_context": {
+    "excerpt": {
+      "field_key": "reasoning",
+      "text": "我遇到相等元素就直接返回 mid，重复值时结果不对。",
+      "source_verification": "student_supplied"
+    }
+  },
+  "content": "我总是写错二分查找的边界，请先给提示，再给练习，不要直接替我完成作业。"
+}

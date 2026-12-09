@@ -1,0 +1,10 @@
+{
+  "mode": "deepseek",
+  "study_checks": 11,
+  "recall_checks": 2,
+  "different_processes": true,
+  "total_passed": 14,
+  "status": "passed",
+  "data": "synthetic",
+  "model_decisions": "live"
+}

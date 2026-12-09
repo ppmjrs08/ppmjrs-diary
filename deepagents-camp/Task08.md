@@ -1,35 +1,61 @@
-# Task8 综合项目 · Agent 学习笔记生成器
+# Task8 综合项目：AlgoCoach 算法学习辅导 Agent
 
-Datawhale Deep Agents 实战学习笔记
+## 我想解决的问题
 
-## 项目动机
+前几个 Task 分别练习了工具、规划、子 Agent、文件系统和长期记忆。Task8 把它们放进一个具体场景：学生理解二分查找的大意，却总在重复值和区间边界上出错。只回复一段解释，无法判断学生错在哪里，也不方便下一次继续练习。
 
-平时我会积累课件、实验日志和参考资料。这个项目选取“上下文隔离与共享文件”作为固定演示主题，练习把资料整理成有出处、可追溯的课程笔记。项目由 Task5 的双子 Agent 实验扩展，新增报告回读和验收。
+这次项目围绕 lower_bound 做一个小闭环：输入题面、主动问题和三项边界作答，先诊断，再生成讲解和分层练习，最后保存薄弱点，用新的进程继续学习。
 
-## 能力与流程
+## 我组合了哪些课程能力
 
-主 Agent 用 write_todos 管理收集、写作、回读三项任务，再用 task 先后委派 researcher 与 writer。研究员将两条本地资料写入 /notes.md，写作者通过 FilesystemBackend 读取并写出 /report.md。主 Agent 回读报告后关闭 Todo。这里组合了任务规划、子 Agent 和文件系统三项课程能力。
+| 能力 | 在项目里的作用 |
+| --- | --- |
+| 任务规划 | 用四项 Todo 记录诊断、讲解、练习、记忆与验收 |
+| 子 Agent | 概念讲解员与练习教练各自处理明确的小任务 |
+| 文件系统 | lesson.md 传递讲解，exercise.md 保留练习，主 Agent 回读验收 |
+| 长期记忆 | StoreBackend 按学生隔离薄弱点，JSON 快照让新进程能恢复 |
 
-## 运行结果
+`TodoListMiddleware` 显式启用。主 Agent 先收到讲解员的成功回执，再委派练习教练。讲解员调用 `get_material → publish_lesson`，练习教练通过 `read_file → publish_exercise` 读取并交接文件，不依赖父对话里的完整历史。
 
-补交准备期间在 Windows 使用 Deep Agents 0.7.8 跑通了离线入口。3 项 Todo 全部完成，6 项断言通过，覆盖委派顺序、消息隔离、共享文件、回读和输入检查。离线使用固定模型回复验证真实工作流，项目也提供 DeepSeek 入口，现有证据来自离线运行。
+讲解和练习采用自编、核对过的教材模板，真实模型负责委派和工具选择。验收同时检查文件与模板完全一致，避免把模型临时编出的错误变式交给学生。
 
-## Demo 步骤
+## 输入与可核对的诊断
 
-按 README 安装依赖，执行 python run_demo.py --mode offline --output runs。依次查看终端中的 researcher、writer、主 Agent 回读，再打开 workspace/report.md 和 verification.json。附带的项目包含源码、README 与一份运行证据。现场展示与反馈待安排。
+演示全部使用自编合成数据。三个边界作答如下：
+
+| 测试 | 合成作答 | 预期下标 | 结果 |
+| --- | --- | --- | --- |
+| 空数组，x=3 | 0 | 0 | 通过 |
+| [1,2,2,2,4]，x=2 | 2 | 1 | 错误 |
+| [1,3,5,7]，x=9 | 4 | 4 | 通过 |
+
+评分工具据此返回 2/3，并把问题定位到“相等时立即返回，漏掉更靠左的位置”。测试用 Python `bisect_left` 核对这三项预期值。评分范围是边界下标，不能据此宣称学生已经掌握二分算法。
+
+## 跑通后的成果
+
+完整验收记录集中在 [evidence/README.md](task8-algocoach/evidence/README.md)。其中保留运行日志、完整工具轨迹、四项 Todo、讲解、练习、评分和新进程记忆回读结果。
+
+离线流程验证 18 项，包括子 Agent 的交接顺序、工具范围、文件回读、学生隔离和进程重启后的持久化。另有 7 项单元测试覆盖评分反例、输入字段隔离和 Store 的持久化、删除与分页。
+
+离线模式把模型的决策预编排，用来稳定验证机制；真实模型模式使用同一个图与工具。两种结果在证据目录里分别记录。
+
+## 我遇到的问题
+
+1. 后端 API 的返回值需要以安装版本为准。`StoreBackend.read()` 返回 `ReadResult`，应检查 error 和 file_data，不能直接对它调用字符串方法。
+2. “同一个进程里新开一个会话”不足以证明落盘恢复。这次直接启动另一个 Python 进程，让它重新建立 Store 和 Agent，再通过工具读取薄弱点。
+3. Todo 全部完成还不够。主 Agent 必须在关清单之前成功读回讲解、练习和记忆，验收同时核对轨迹与文件。
+4. 只写“不要展开变式”的提示词仍可能失效。我把关键教材规则放进受控工具，让模型组织流程，教学文件则通过模板和内容一致性验收保证可核对。
 
 ## 我的理解
 
-项目的价值是能从报告追溯到材料与交接过程。我想在后续把“报告里有两个来源”的断言改成逐条论点与依据核对，让验收能发现引用存在但结论不匹配的情况。
+这次最有收获的是给每项能力找到了明确的位置。规划负责过程，子 Agent 负责分工，文件负责交接，记忆负责下一次继续学习。它们能连起来，依靠的是清楚的输入、路径和验收条件。
 
-## 项目文件
+目前还只能做固定主题的教学演示。后续可以增加学生分步作答，把“解释是否有帮助”变成可观察的学习过程，再考虑接入原来的算法学习工作区。不能把工具调用通过直接等同于教学效果通过。
 
-- [运行说明](task8/README.md)
-- [项目源码](task8/run_demo.py)
-- [终端运行记录](task8/evidence/terminal.txt)
-- [验收结果](task8/evidence/verification.json)
-- [示例报告](task8/evidence/workspace/report.md)
+## 运行、演示与提交
 
-## 参考资料
-
-- [Datawhale Deep Agents 实战](https://datawhalechina.github.io/deepagents-in-action/)
+- [项目 README](task8-algocoach/README.md)
+- [三分钟 Demo 与反馈记录](task8-algocoach/docs/DEMO.md)
+- [提交清单及可复制心得](task8-algocoach/SUBMISSION.md)
+- [Python 官方插入位置定义](https://docs.python.org/3/library/bisect.html#bisect.bisect_left)
+- [Datawhale 课程](https://datawhalechina.github.io/deepagents-in-action/)

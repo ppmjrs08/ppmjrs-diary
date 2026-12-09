@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case": "empty",
+      "a": [],
+      "x": 3,
+      "expected": 0,
+      "answer": 0,
+      "passed": true
+    },
+    {
+      "case": "duplicate",
+      "a": [
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "x": 2,
+      "expected": 1,
+      "answer": 2,
+      "passed": false
+    },
+    {
+      "case": "past_end",
+      "a": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "x": 9,
+      "expected": 4,
+      "answer": 4,
+      "passed": true
+    }
+  ],
+  "passed": 2,
+  "total": 3,
+  "weakness": "二分查找的重复值左边界：相等时不能立即返回，仍需向左收缩。"
+}

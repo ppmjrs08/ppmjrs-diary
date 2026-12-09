@@ -1,0 +1,10 @@
+{
+  "mode": "offline",
+  "study_checks": 14,
+  "recall_checks": 3,
+  "different_processes": true,
+  "total_passed": 18,
+  "status": "passed",
+  "data": "synthetic",
+  "model_decisions": "scripted"
+}

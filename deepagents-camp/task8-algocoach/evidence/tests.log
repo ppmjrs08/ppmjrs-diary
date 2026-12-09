@@ -1,0 +1,12 @@
+test_adapter_omits_unshared_answers_and_provider_messages (test_core.CoreTests.test_adapter_omits_unshared_answers_and_provider_messages) ... ok
+test_bad_answers_are_rejected (test_core.CoreTests.test_bad_answers_are_rejected) ... ok
+test_case_oracles_match_python_bisect (test_core.CoreTests.test_case_oracles_match_python_bisect) ... ok
+test_correct_answers_do_not_invent_a_failure (test_core.CoreTests.test_correct_answers_do_not_invent_a_failure) ... ok
+test_duplicate_error_produces_specific_feedback (test_core.CoreTests.test_duplicate_error_produces_specific_feedback) ... ok
+test_restart_isolation_and_delete (test_core.CoreTests.test_restart_isolation_and_delete) ... ok
+test_snapshot_pagination_and_async_write (test_core.CoreTests.test_snapshot_pagination_and_async_write) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK

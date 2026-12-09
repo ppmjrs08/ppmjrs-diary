@@ -1,0 +1,39 @@
+mode=offline phase=study student=demo-student-01
+[main] write_todos 
+[main] diagnose_attempt 
+[main] write_todos 
+[main] task concept-explainer
+[child] get_material 
+[child] publish_lesson 
+[main] write_todos 
+[main] task exercise-coach
+[child] read_file /lesson.md
+[child] publish_exercise 
+[main] write_todos 
+[main] read_file /lesson.md
+[main] read_file /exercise.md
+[main] write_file /memories/weakness.md
+[main] read_file /memories/weakness.md
+[main] write_todos 
+PASS 两名子 Agent 按讲解、练习顺序委派
+PASS 练习委派等待讲解成功回执
+PASS 四项 Todo 全部完成
+PASS 诊断来自真实评分工具且与输入作答相符
+PASS 讲解与练习落盘、匹配已核对教材并保留算法来源
+PASS 练习教练先读共享讲解再写练习
+PASS 主 Agent 关闭清单前成功回读 /lesson.md
+PASS 主 Agent 关闭清单前成功回读 /exercise.md
+PASS 主 Agent 关闭清单前成功回读 /memories/weakness.md
+PASS 记忆按学生 namespace 隔离
+PASS 材料工具诊断标识未泄漏到主会话或交付文件
+PASS 离线模型输入证明子 Agent 未继承父会话历史
+PASS 离线模型输入证明角色工具范围不同
+PASS 离线练习教练确实收到文件回读内容
+mode=offline phase=recall student=demo-student-01
+[main] read_file /memories/weakness.md
+PASS 新进程通过 read_file 读取已落盘的学生薄弱点
+PASS 新会话回复根据记忆继续提出二分查找问题
+PASS 新会话首轮模型输入不含旧会话诊断标识
+成果目录：/home/ppmjrs/文档/ChatGPT/RE：从零开始的大模型世界/task8-algocoach/runs/offline-curated
+PASS 不同 Python 进程间持久化恢复学习记忆
+成果目录：/home/ppmjrs/文档/ChatGPT/RE：从零开始的大模型世界/task8-algocoach/runs/offline-curated

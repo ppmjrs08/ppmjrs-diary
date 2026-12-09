@@ -1,0 +1,15 @@
+[
+  {
+    "namespace": [
+      "algocoach",
+      "demo-student-01"
+    ],
+    "key": "/weakness.md",
+    "value": {
+      "content": "# 学习薄弱点\n\n主题：二分查找 lower_bound。\n本轮诊断：2/3 项通过。\n待练习：二分查找的重复值左边界：相等时不能立即返回，仍需向左收缩。\n下次先用重复值反例提问，再让学生解释 [l, r) 的不变式。\n",
+      "encoding": "utf-8",
+      "created_at": "2026-12-09T02:32:29.100729+00:00",
+      "modified_at": "2026-12-09T02:32:29.100729+00:00"
+    }
+  }
+]

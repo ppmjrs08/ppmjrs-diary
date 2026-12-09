@@ -1,0 +1,49 @@
+{
+  "mode": "offline",
+  "phase": "study",
+  "pid": 7,
+  "timestamp_utc": "2026-12-09T02:32:29.132279+00:00",
+  "student": "demo-student-01",
+  "checks": [
+    "两名子 Agent 按讲解、练习顺序委派",
+    "练习委派等待讲解成功回执",
+    "四项 Todo 全部完成",
+    "诊断来自真实评分工具且与输入作答相符",
+    "讲解与练习落盘、匹配已核对教材并保留算法来源",
+    "练习教练先读共享讲解再写练习",
+    "主 Agent 关闭清单前成功回读 /lesson.md",
+    "主 Agent 关闭清单前成功回读 /exercise.md",
+    "主 Agent 关闭清单前成功回读 /memories/weakness.md",
+    "记忆按学生 namespace 隔离",
+    "材料工具诊断标识未泄漏到主会话或交付文件",
+    "离线模型输入证明子 Agent 未继承父会话历史",
+    "离线模型输入证明角色工具范围不同",
+    "离线练习教练确实收到文件回读内容"
+  ],
+  "passed": 14,
+  "versions": {
+    "deepagents": "0.7.8",
+    "langchain": "1.5.2",
+    "langchain-core": "1.9.2",
+    "langgraph": "1.2.25",
+    "langchain-openai": "1.8.8"
+  },
+  "todos": [
+    {
+      "content": "诊断边界作答",
+      "status": "completed"
+    },
+    {
+      "content": "讲解循环不变式",
+      "status": "completed"
+    },
+    {
+      "content": "设计分层练习",
+      "status": "completed"
+    },
+    {
+      "content": "保存薄弱点并回读验收",
+      "status": "completed"
+    }
+  ]
+}
